@@ -8,6 +8,7 @@ using CryptoExchange.Net;
 using CryptoExchange.Net.Clients;
 using CryptoExchange.Net.Interfaces;
 using CryptoExchange.Net.Interfaces.Clients;
+using CryptoExchange.Net.OrderBook.V2.Interfaces;
 using CryptoExchange.Net.SharedApis;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
@@ -77,6 +78,7 @@ namespace Microsoft.Extensions.DependencyInjection
             }).SetHandlerLifetime(Timeout.InfiniteTimeSpan);
             services.Add(new ServiceDescriptor(typeof(ICoinbaseSocketClient), x => { return new CoinbaseSocketClient(x.GetRequiredService<IOptions<CoinbaseSocketOptions>>(), x.GetRequiredService<ILoggerFactory>()); }, socketClientLifeTime ?? ServiceLifetime.Singleton));
 
+            services.AddTransient<IClientOrderBookFactory, CoinbaseClientOrderBookFactory>();
             services.AddTransient<ICoinbaseOrderBookFactory, CoinbaseOrderBookFactory>();
             services.AddTransient<ICoinbaseTrackerFactory, CoinbaseTrackerFactory>();
             services.AddTransient<ITrackerFactory, CoinbaseTrackerFactory>();

@@ -26,6 +26,7 @@ namespace Coinbase.Net.Interfaces.Clients.AdvancedTradeApi
         ISubscribeTradesSocket,
         ISubscribeSpotOrdersSocket,
         ISubscribeFuturesOrdersSocket,
-        ISubscribePositionsSocket
+        ISubscribePositionsSocket,
+        ISubscribeIncrementalOrderBookSocket
     { }
 }

@@ -62,7 +62,7 @@ namespace Coinbase.Net.Interfaces.Clients.AdvancedTradeApi
         /// Cancel an order
         /// <para>
         /// Docs:<br />
-        /// <a href="https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/orders/cancel-orders" /><br />
+        /// <a href="https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/orders/cancel-order" /><br />
         /// Endpoint:<br />
         /// POST /api/v3/brokerage/orders/batch_cancel
         /// </para>
@@ -76,7 +76,7 @@ namespace Coinbase.Net.Interfaces.Clients.AdvancedTradeApi
         /// Cancel orders
         /// <para>
         /// Docs:<br />
-        /// <a href="https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/orders/cancel-orders" /><br />
+        /// <a href="https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/orders/cancel-order" /><br />
         /// Endpoint:<br />
         /// POST /api/v3/brokerage/orders/batch_cancel
         /// </para>

@@ -85,7 +85,7 @@ namespace Coinbase.Net.Interfaces.Clients.AdvancedTradeApi
         /// Move funds between portfolios
         /// <para>
         /// Docs:<br />
-        /// <a href="https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/portfolios/move-portfolio-funds" /><br />
+        /// <a href="https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/portfolios/move-portfolios-funds" /><br />
         /// Endpoint:<br />
         /// POST /api/v3/brokerage/portfolios/move_funds
         /// </para>
@@ -203,7 +203,7 @@ namespace Coinbase.Net.Interfaces.Clients.AdvancedTradeApi
         /// Set intraday margin setting
         /// <para>
         /// Docs:<br />
-        /// <a href="https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/futures/set-intraday-margin-setting" /><br />
+        /// <a href="https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/futures/set-intraday-margin-settings" /><br />
         /// Endpoint:<br />
         /// POST /api/v3/brokerage/cfm/intraday/margin_setting
         /// </para>
@@ -342,7 +342,7 @@ namespace Coinbase.Net.Interfaces.Clients.AdvancedTradeApi
         /// Get fiat withdrawls
         /// <para>
         /// Docs:<br />
-        /// <a href="https://docs.cdp.coinbase.com/coinbase-app/transfer-apis/withdraw-fiat" /><br />
+        /// <a href="https://docs.cdp.coinbase.com/coinbase-app/transfer-apis/withdraw-fiat#list-withdrawals" /><br />
         /// Endpoint:<br />
         /// GET /v2/accounts/{accountId}/withdrawals
         /// </para>
@@ -359,7 +359,7 @@ namespace Coinbase.Net.Interfaces.Clients.AdvancedTradeApi
         /// Get info on a specific fiat withdrawal
         /// <para>
         /// Docs:<br />
-        /// <a href="https://docs.cdp.coinbase.com/coinbase-app/transfer-apis/withdraw-fiat" /><br />
+        /// <a href="https://docs.cdp.coinbase.com/coinbase-app/transfer-apis/withdraw-fiat#show-withdrawal" /><br />
         /// Endpoint:<br />
         /// GET /v2/accounts/{accountId}/withdrawals/{withdrawalId}
         /// </para>
@@ -373,7 +373,7 @@ namespace Coinbase.Net.Interfaces.Clients.AdvancedTradeApi
         /// Withdraw fiat funds
         /// <para>
         /// Docs:<br />
-        /// <a href="https://docs.cdp.coinbase.com/coinbase-app/transfer-apis/withdraw-fiat" /><br />
+        /// <a href="https://docs.cdp.coinbase.com/coinbase-app/transfer-apis/withdraw-fiat#withdraw-funds" /><br />
         /// Endpoint:<br />
         /// POST /v2/accounts/{accountId}/withdrawals
         /// </para>
@@ -389,7 +389,7 @@ namespace Coinbase.Net.Interfaces.Clients.AdvancedTradeApi
         /// Deposit fiat funds
         /// <para>
         /// Docs:<br />
-        /// <a href="https://docs.cdp.coinbase.com/coinbase-app/transfer-apis/deposit-fiat" /><br />
+        /// <a href="https://docs.cdp.coinbase.com/coinbase-app/transfer-apis/deposit-fiat#deposit-funds" /><br />
         /// Endpoint:<br />
         /// POST /v2/accounts/{accountId}/deposits
         /// </para>
@@ -405,7 +405,7 @@ namespace Coinbase.Net.Interfaces.Clients.AdvancedTradeApi
         /// Get fiat deposits
         /// <para>
         /// Docs:<br />
-        /// <a href="https://docs.cdp.coinbase.com/coinbase-app/transfer-apis/deposit-fiat" /><br />
+        /// <a href="https://docs.cdp.coinbase.com/coinbase-app/transfer-apis/deposit-fiat#list-deposits" /><br />
         /// Endpoint:<br />
         /// GET /v2/accounts/{accountId}/deposits
         /// </para>
@@ -422,7 +422,7 @@ namespace Coinbase.Net.Interfaces.Clients.AdvancedTradeApi
         /// Get info on a specific fiat deposit
         /// <para>
         /// Docs:<br />
-        /// <a href="https://docs.cdp.coinbase.com/coinbase-app/transfer-apis/deposit-fiat" /><br />
+        /// <a href="https://docs.cdp.coinbase.com/coinbase-app/transfer-apis/deposit-fiat#show-deposit" /><br />
         /// Endpoint:<br />
         /// GET /v2/accounts/{accountId}/deposits/{depositId}
         /// </para>
@@ -436,7 +436,7 @@ namespace Coinbase.Net.Interfaces.Clients.AdvancedTradeApi
         /// Get list of transaction for the account
         /// <para>
         /// Docs:<br />
-        /// <a href="https://docs.cdp.coinbase.com/coinbase-app/track-apis/transactions" /><br />
+        /// <a href="https://docs.cdp.coinbase.com/coinbase-app/track-apis/transactions#list-transactions" /><br />
         /// Endpoint:<br />
         /// GET /v2/accounts/{accountId}/transactions
         /// </para>
@@ -453,7 +453,7 @@ namespace Coinbase.Net.Interfaces.Clients.AdvancedTradeApi
         /// Get info on a specific transaction
         /// <para>
         /// Docs:<br />
-        /// <a href="https://docs.cdp.coinbase.com/coinbase-app/track-apis/transactions" /><br />
+        /// <a href="https://docs.cdp.coinbase.com/coinbase-app/track-apis/transactions#show-transaction" /><br />
         /// Endpoint:<br />
         /// GET /v2/accounts/{accountId}/transactions/{transactionId}
         /// </para>
@@ -468,7 +468,7 @@ namespace Coinbase.Net.Interfaces.Clients.AdvancedTradeApi
         /// Get transactions for a specific address
         /// <para>
         /// Docs:<br />
-        /// <a href="https://docs.cdp.coinbase.com/coinbase-app/transfer-apis/onchain-addresses" /><br />
+        /// <a href="https://docs.cdp.coinbase.com/coinbase-app/transfer-apis/onchain-addresses#list-transactions" /><br />
         /// Endpoint:<br />
         /// GET /v2/accounts/{accountId}/addresses/{addressId}/transactions
         /// </para>
@@ -506,7 +506,7 @@ namespace Coinbase.Net.Interfaces.Clients.AdvancedTradeApi
         /// Create a new deposit address for an account
         /// <para>
         /// Docs:<br />
-        /// <a href="https://docs.cdp.coinbase.com/coinbase-app/transfer-apis/onchain-addresses" /><br />
+        /// <a href="https://docs.cdp.coinbase.com/coinbase-app/transfer-apis/onchain-addresses#create-address" /><br />
         /// Endpoint:<br />
         /// POST /v2/accounts/{accountId}/addresses
         /// </para>
@@ -520,7 +520,7 @@ namespace Coinbase.Net.Interfaces.Clients.AdvancedTradeApi
         /// List deposit addresses for an account
         /// <para>
         /// Docs:<br />
-        /// <a href="https://docs.cdp.coinbase.com/coinbase-app/transfer-apis/onchain-addresses" /><br />
+        /// <a href="https://docs.cdp.coinbase.com/coinbase-app/transfer-apis/onchain-addresses#list-addresses" /><br />
         /// Endpoint:<br />
         /// GET /v2/accounts/{accountId}/addresses
         /// </para>
@@ -537,7 +537,7 @@ namespace Coinbase.Net.Interfaces.Clients.AdvancedTradeApi
         /// Get info on a specific deposit address
         /// <para>
         /// Docs:<br />
-        /// <a href="https://docs.cdp.coinbase.com/coinbase-app/transfer-apis/onchain-addresses" /><br />
+        /// <a href="https://docs.cdp.coinbase.com/coinbase-app/transfer-apis/onchain-addresses#show-address" /><br />
         /// Endpoint:<br />
         /// GET /v2/accounts/{accountId}/addresses/{addressId}
         /// </para>

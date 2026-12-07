@@ -41,7 +41,8 @@ namespace Coinbase.Net.Clients.AdvancedTradeApi
                 SubscribeTradeOptions,
                 SubscribeSpotOrderOptions,
                 SubscribeFuturesOrderOptions,
-                SubscribePositionOptions
+                SubscribePositionOptions,
+                SubscribeIncrementalOrderBookOptions
                 );
         }
 

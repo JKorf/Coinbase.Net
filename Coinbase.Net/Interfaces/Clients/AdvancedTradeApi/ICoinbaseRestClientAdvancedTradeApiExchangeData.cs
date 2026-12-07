@@ -66,7 +66,7 @@ namespace Coinbase.Net.Interfaces.Clients.AdvancedTradeApi
         /// </para>
         /// </summary>
         /// <param name="symbol">["<c>product_id</c>"] The symbol, for example `ETH-USDT`</param>
-        /// <param name="limit">["<c>limit</c>"] Book depth</param>
+        /// <param name="limit">["<c>limit</c>"] Book depth, max 1000</param>
         /// <param name="priceIntervals">["<c>aggregation_price_increment</c>"] Grouping of prices</param>
         /// <param name="ct">Cancellation token</param>
         Task<HttpResult<CoinbaseOrderBook>> GetOrderBookAsync(string symbol, int? limit = null, decimal? priceIntervals = null, CancellationToken ct = default);
@@ -138,7 +138,7 @@ namespace Coinbase.Net.Interfaces.Clients.AdvancedTradeApi
         /// Get fiat assets
         /// <para>
         /// Docs:<br />
-        /// <a href="https://docs.cdp.coinbase.com/coinbase-app/track-apis/currencies" /><br />
+        /// <a href="https://docs.cdp.coinbase.com/coinbase-app/track-apis/currencies#get-fiat-currencies" /><br />
         /// Endpoint:<br />
         /// GET /v2/currencies
         /// </para>
@@ -150,7 +150,7 @@ namespace Coinbase.Net.Interfaces.Clients.AdvancedTradeApi
         /// Get crypto assets
         /// <para>
         /// Docs:<br />
-        /// <a href="https://docs.cdp.coinbase.com/coinbase-app/track-apis/currencies" /><br />
+        /// <a href="https://docs.cdp.coinbase.com/coinbase-app/track-apis/currencies#get-cryptocurrencies" /><br />
         /// Endpoint:<br />
         /// GET /v2/currencies/crypto
         /// </para>
@@ -162,7 +162,7 @@ namespace Coinbase.Net.Interfaces.Clients.AdvancedTradeApi
         /// Get exchange rates
         /// <para>
         /// Docs:<br />
-        /// <a href="https://docs.cdp.coinbase.com/coinbase-app/track-apis/exchange-rates" /><br />
+        /// <a href="https://docs.cdp.coinbase.com/coinbase-app/track-apis/exchange-rates#get-exchange-rates" /><br />
         /// Endpoint:<br />
         /// GET /v2/exchange-rates
         /// </para>
@@ -175,7 +175,7 @@ namespace Coinbase.Net.Interfaces.Clients.AdvancedTradeApi
         /// Get the current buy prices for all assets denoted in the asset parameter. Includes a 1% Coinbase fee.
         /// <para>
         /// Docs:<br />
-        /// <a href="https://docs.cdp.coinbase.com/coinbase-app/track-apis/prices" /><br />
+        /// <a href="https://docs.cdp.coinbase.com/coinbase-app/track-apis/prices#get-buy-price" /><br />
         /// Endpoint:<br />
         /// GET /v2/prices/{asset}/buy
         /// </para>
@@ -188,7 +188,7 @@ namespace Coinbase.Net.Interfaces.Clients.AdvancedTradeApi
         /// Get the current sell prices for all assets denoted in the asset parameter. Includes a 1% Coinbase fee.
         /// <para>
         /// Docs:<br />
-        /// <a href="https://docs.cdp.coinbase.com/coinbase-app/track-apis/prices" /><br />
+        /// <a href="https://docs.cdp.coinbase.com/coinbase-app/track-apis/prices#get-sell-price" /><br />
         /// Endpoint:<br />
         /// GET /v2/prices/{asset}/sell
         /// </para>
@@ -201,7 +201,7 @@ namespace Coinbase.Net.Interfaces.Clients.AdvancedTradeApi
         /// Get the spot market prices for all assets denoted in the asset parameter
         /// <para>
         /// Docs:<br />
-        /// <a href="https://docs.cdp.coinbase.com/coinbase-app/track-apis/prices" /><br />
+        /// <a href="https://docs.cdp.coinbase.com/coinbase-app/track-apis/prices#get-spot-price" /><br />
         /// Endpoint:<br />
         /// GET /v2/prices/{asset}/sell
         /// </para>

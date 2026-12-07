@@ -65,7 +65,7 @@ namespace Coinbase.Net.Interfaces.Clients.ExchangeApi
 
         /// <summary>
         /// Subscribe to symbol price ticker updates, batched to be pushed every 5 seconds if there is a change
-        /// <para><a href="https://docs.cdp.coinbase.com/exchange/websocket-feed/channels#ticker-channel" /></para>
+        /// <para><a href="https://docs.cdp.coinbase.com/exchange/websocket-feed/channels#ticker-batch-channel" /></para>
         /// </summary>
         /// <param name="symbol">Symbol to subscribe</param>
         /// <param name="onMessage">The event handler for the received data</param>
@@ -75,7 +75,7 @@ namespace Coinbase.Net.Interfaces.Clients.ExchangeApi
 
         /// <summary>
         /// Subscribe to symbol price ticker updates, batched to be pushed every 5 seconds if there is a change
-        /// <para><a href="https://docs.cdp.coinbase.com/exchange/websocket-feed/channels#ticker-channel" /></para>
+        /// <para><a href="https://docs.cdp.coinbase.com/exchange/websocket-feed/channels#ticker-batch-channel" /></para>
         /// </summary>
         /// <param name="symbols">Symbols to subscribe</param>
         /// <param name="onMessage">The event handler for the received data</param>
@@ -85,7 +85,7 @@ namespace Coinbase.Net.Interfaces.Clients.ExchangeApi
 
         /// <summary>
         /// Subscribe to order book updates
-        /// <para><a href="https://docs.cdp.coinbase.com/exchange/websocket-feed/channels#level2-channel" /></para>
+        /// <para><a href="https://docs.cdp.coinbase.com/exchange/websocket-feed/channels#level2-batch-channel" /></para>
         /// </summary>
         /// <param name="symbol">Symbol to subscribe</param>
         /// <param name="onSnapshot">The event handler for when a full snapshot is received</param>
@@ -97,7 +97,7 @@ namespace Coinbase.Net.Interfaces.Clients.ExchangeApi
 
         /// <summary>
         /// Subscribe to order book updates
-        /// <para><a href="https://docs.cdp.coinbase.com/exchange/websocket-feed/channels#level2-channel" /></para>
+        /// <para><a href="https://docs.cdp.coinbase.com/exchange/websocket-feed/channels#level2-batch-channel" /></para>
         /// </summary>
         /// <param name="symbols">Symbols to subscribe</param>
         /// <param name="onSnapshot">The event handler for when a full snapshot is received</param>

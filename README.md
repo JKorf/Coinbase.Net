@@ -231,6 +231,14 @@ Make a one time donation in a crypto currency of your choice. If you prefer to d
 Alternatively, sponsor me on Github using [Github Sponsors](https://github.com/sponsors/JKorf). 
 
 ## Release notes
+* Version 4.11.0 - 08 Dec 2026
+    * Updated CryptoExchange.Net to v13.6.0
+    * Added Shared API SubscribeToIncrementalOrderBookUpdatesAsync implementation
+    * Added CoinbaseClientOrderBookFactory and IClientOrderBookFactory DI service
+    * Added HighPrice52w and LowPrice52w to CoinbaseSymbol model
+    * Updated default Shared API order book limits to the max available limit
+    * Updated xml documentation references
+
 * Version 4.10.0 - 27 Nov 2026
     * Updated CryptoExchange.Net to v13.4.0
     * Fixed websocket routing issue when using both ticker and batched ticker subscription

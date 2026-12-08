@@ -248,6 +248,16 @@ namespace Coinbase.Net.Objects.Models
         /// </summary>
         [JsonPropertyName("low_24h")]
         public decimal? LowPrice24h { get; set; }
+        /// <summary>
+        /// ["<c>high_52w</c>"] 52 week high
+        /// </summary>
+        [JsonPropertyName("high_52w")]
+        public decimal? HighPrice52w { get; set; }
+        /// <summary>
+        /// ["<c>low_52w</c>"] 52 week low
+        /// </summary>
+        [JsonPropertyName("low_52w")]
+        public decimal? LowPrice52w { get; set; }
     }
 
     /// <summary>

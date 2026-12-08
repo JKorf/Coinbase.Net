@@ -17,7 +17,6 @@ namespace Coinbase.Net.UnitTests
     {
         private bool ManualRun { get; } = false;
         private static SharedSymbol _spotSymbol = new SharedSymbol(TradingMode.Spot, "ETH", "USDT");
-        private static SharedSymbol _futuresSymbol = new SharedSymbol(TradingMode.PerpetualLinear, "ETH", "USDT");
 
         private bool ShouldRun()
         {
@@ -42,36 +41,6 @@ namespace Coinbase.Net.UnitTests
         }
 
         [Test]
-        public async Task TestFuturesKlinesRequests()
-        {
-            if (!ShouldRun())
-                return;
-
-            var client = GetRestClient();
-            var result1 = await client.GetKlinesAsync(new GetKlinesRequest(_futuresSymbol, SharedKlineInterval.OneDay));
-            var result3 = await client.GetKlinesAsync(new GetKlinesRequest(_futuresSymbol, SharedKlineInterval.OneDay, DateTime.UtcNow.AddDays(-5), DateTime.UtcNow));
-            CheckResults([
-                ("FuturesKlines", result1),
-                ("FuturesKlinesTimed", result3),
-                ]);
-        }
-
-        //[Test]
-        //public async Task TestFuturesIndexKlinesRequests()
-        //{
-        //    if (!ShouldRun())
-        //        return;
-
-        //    var client = GetRestClient();
-        //    var result1 = await client.GetIndexPriceKlinesAsync(new GetKlinesRequest(_futuresSymbol, SharedKlineInterval.OneDay));
-        //    var result3 = await client.GetIndexPriceKlinesAsync(new GetKlinesRequest(_futuresSymbol, SharedKlineInterval.OneDay, DateTime.UtcNow.AddDays(-5), DateTime.UtcNow));
-        //    CheckResults([
-        //        ("FuturesIndexKlines", result1),
-        //        ("FuturesIndexKlinesTimed", result3),
-        //        ]);
-        //}
-
-        [Test]
         public async Task TestSpotKlinesRequests()
         {
             if (!ShouldRun())
@@ -87,17 +56,6 @@ namespace Coinbase.Net.UnitTests
         }
 
         [Test]
-        public async Task TestFuturesOrderBookRequests()
-        {
-            if (!ShouldRun())
-                return;
-
-            var client = GetRestClient();
-            var result1 = await client.GetOrderBookAsync(new GetOrderBookRequest(_futuresSymbol));
-            CheckResults("FuturesOrderBook", result1);
-        }
-
-        [Test]
         public async Task TestSpotOrderBookRequests()
         {
             if (!ShouldRun())
@@ -106,21 +64,6 @@ namespace Coinbase.Net.UnitTests
             var client = GetRestClient();
             var result1 = await client.GetOrderBookAsync(new GetOrderBookRequest(_spotSymbol));
             CheckResults("SpotOrderBook", result1);
-        }
-
-        [Test]
-        public async Task TestFuturesTickerRequests()
-        {
-            if (!ShouldRun())
-                return;
-
-            var client = GetRestClient();
-            var result1 = await client.GetFuturesTickerAsync(new GetTickerRequest(_futuresSymbol));
-            var result2 = await client.GetFuturesTickersAsync(new GetTickersRequest());
-            CheckResults([
-                ("FuturesTicker", result1),
-                ("FuturesTickers", result2)
-                ]);
         }
 
         [Test]
@@ -139,19 +82,6 @@ namespace Coinbase.Net.UnitTests
         }
 
         [Test]
-        public async Task TestFuturesSymbolRequests()
-        {
-            if (!ShouldRun())
-                return;
-
-            var client = GetRestClient();
-            var result1 = await client.GetFuturesSymbolsAsync(new GetSymbolsRequest());
-            CheckResults([
-                ("FuturesSymbols", result1)
-                ]);
-        }
-
-        [Test]
         public async Task TestSpotSymbolRequests()
         {
             if (!ShouldRun())
@@ -161,19 +91,6 @@ namespace Coinbase.Net.UnitTests
             var result1 = await client.GetSpotSymbolsAsync(new GetSymbolsRequest());
             CheckResults([
                 ("SpotSymbols", result1)
-                ]);
-        }
-
-        [Test]
-        public async Task TestFuturesTradesRequests()
-        {
-            if (!ShouldRun())
-                return;
-
-            var client = GetRestClient();
-            var result1 = await client.GetRecentTradesAsync(new GetRecentTradesRequest(_futuresSymbol));
-            CheckResults([
-                ("FuturesTrades", result1)
                 ]);
         }
 
@@ -191,19 +108,6 @@ namespace Coinbase.Net.UnitTests
         }
 
         [Test]
-        public async Task TestFuturesTradesHistoryRequests()
-        {
-            if (!ShouldRun())
-                return;
-
-            var client = GetRestClient();
-            var result1 = await client.GetTradeHistoryAsync(new GetTradeHistoryRequest(_futuresSymbol, DateTime.UtcNow.AddDays(-1)));
-            CheckResults([
-                ("FuturesTrades", result1)
-                ]);
-        }
-
-        [Test]
         public async Task TestAssetsRequests()
         {
             if (!ShouldRun())
@@ -217,20 +121,6 @@ namespace Coinbase.Net.UnitTests
                 ("SpotAssets", result2)
                 ]);
         }
-
-        [Test]
-        public async Task TestOpenInterestRequests()
-        {
-            if (!ShouldRun())
-                return;
-
-            var client = GetRestClient();
-            var result1 = await client.GetOpenInterestAsync(new GetOpenInterestRequest(_futuresSymbol));
-            CheckResults([
-                ("FuturesOpenInterest", result1)
-                ]);
-        }
-
         private void CheckResults(string name, ICallResult result)
             => CheckResults([(name, result)]);
         private void CheckResults((string, ICallResult result)[] results)

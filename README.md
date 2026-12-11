@@ -231,6 +231,11 @@ Make a one time donation in a crypto currency of your choice. If you prefer to d
 Alternatively, sponsor me on Github using [Github Sponsors](https://github.com/sponsors/JKorf). 
 
 ## Release notes
+* Version 4.12.0 - 11 Dec 2026
+    * Updated CryptoExchange.Net to v13.7.0
+    * Added GlobalDerivativesApi REST and WebSocket API and Shared API implementation
+    * Retired deprecated INTX endpoints
+
 * Version 4.11.0 - 08 Dec 2026
     * Updated CryptoExchange.Net to v13.6.0
     * Added Shared API SubscribeToIncrementalOrderBookUpdatesAsync implementation

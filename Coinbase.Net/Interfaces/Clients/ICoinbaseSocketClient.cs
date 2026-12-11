@@ -1,3 +1,4 @@
+using Coinbase.Net.Interfaces.Clients.GlobalDerivativesApi;
 using Coinbase.Net.Interfaces.Clients.AdvancedTradeApi;
 using Coinbase.Net.Interfaces.Clients.ExchangeApi;
 using CryptoExchange.Net.Authentication;
@@ -20,5 +21,10 @@ namespace Coinbase.Net.Interfaces.Clients
         /// Exchange API streams (Institutional API)
         /// </summary>
         public ICoinbaseSocketClientExchangeApi ExchangeApi { get; }
+
+        /// <summary>
+        /// Global Derivatives WebSocket API
+        /// </summary>
+        public ICoinbaseSocketClientGlobalDerivativesApi GlobalDerivativesApi { get; }
     }
 }

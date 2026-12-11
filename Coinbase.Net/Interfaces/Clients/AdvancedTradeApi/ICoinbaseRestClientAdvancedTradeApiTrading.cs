@@ -224,35 +224,5 @@ namespace Coinbase.Net.Interfaces.Clients.AdvancedTradeApi
         /// <param name="symbol">["<c>symbol</c>"] Symbol</param>
         /// <param name="ct">Cancellation token</param>
         Task<HttpResult<CoinbaseFuturesPosition>> GetFuturesPositionAsync(string symbol, CancellationToken ct = default);
-
-        /// <summary>
-        /// Get a list of open positions in your Perpetuals portfolio
-        /// <para>
-        /// Docs:<br />
-        /// <a href="https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/perpetuals/list-perpetuals-positions" /><br />
-        /// Endpoint:<br />
-        /// GET /api/v3/brokerage/intx/positions/{portfolioId}
-        /// </para>
-        /// </summary>
-        /// <param name="portfolioId">["<c>portfolioId</c>"] Portfolio uuid</param>
-        /// <param name="ct">Cancellation token</param>
-        /// <returns></returns>
-        Task<HttpResult<CoinbasePerpetualPositions>> GetPerpetualPositionsAsync(string portfolioId, CancellationToken ct = default);
-
-        /// <summary>
-        /// Get a specific Perpetual position
-        /// <para>
-        /// Docs:<br />
-        /// <a href="https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/perpetuals/get-perpetuals-position" /><br />
-        /// Endpoint:<br />
-        /// GET /api/v3/brokerage/intx/positions/{portfolioId}/{symbol}
-        /// </para>
-        /// </summary>
-        /// <param name="portfolioId">["<c>portfolioId</c>"] Portfolio uuid</param>
-        /// <param name="symbol">["<c>symbol</c>"] Symbol</param>
-        /// <param name="ct">Cancellation token</param>
-        /// <returns></returns>
-        Task<HttpResult<CoinbasePerpetualPosition>> GetPerpetualPositionAsync(string portfolioId, string symbol, CancellationToken ct = default);
-
     }
 }

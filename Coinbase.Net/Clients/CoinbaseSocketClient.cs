@@ -1,5 +1,7 @@
+using Coinbase.Net.Interfaces.Clients.GlobalDerivativesApi;
 using Coinbase.Net.Clients.AdvancedTradeApi;
 using Coinbase.Net.Clients.ExchangeApi;
+using Coinbase.Net.Clients.GlobalDerivativesApi;
 using Coinbase.Net.Interfaces.Clients;
 using Coinbase.Net.Interfaces.Clients.AdvancedTradeApi;
 using Coinbase.Net.Interfaces.Clients.ExchangeApi;
@@ -27,6 +29,11 @@ namespace Coinbase.Net.Clients
         /// <inheritdoc />
         public ICoinbaseSocketClientExchangeApi ExchangeApi { get; }
 
+        /// <summary>
+        /// Global Derivatives WebSocket API
+        /// </summary>
+        public ICoinbaseSocketClientGlobalDerivativesApi GlobalDerivativesApi { get; }
+
         #endregion
 
         #region constructor/destructor
@@ -50,6 +57,7 @@ namespace Coinbase.Net.Clients
             Initialize(options.Value);
 
             AdvancedTradeApi = AddApiClient(new CoinbaseSocketClientAdvancedTradeApi(loggerFactory, options.Value));
+            GlobalDerivativesApi = AddApiClient(new CoinbaseSocketClientGlobalDerivativesApi(loggerFactory, options.Value));
             ExchangeApi = AddApiClient(new CoinbaseSocketClientExchangeApi(loggerFactory, options.Value));
         }
         #endregion

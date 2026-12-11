@@ -20,6 +20,12 @@ Console.WriteLine($"{info.Exchange} {info.TypeName}: {string.Join(", ", supporte
 using var socketClient = new CoinbaseSocketClient();
 Console.WriteLine($"Shared socket exchange: {socketClient.AdvancedTradeApi.SharedApi.Exchange}");
 
+// Select the gateway explicitly for Global Derivatives linear perpetuals.
+var derivativesRest = restClient.GlobalDerivativesApi.SharedApi;
+var derivativesSocket = socketClient.GlobalDerivativesApi.SharedApi;
+Console.WriteLine($"Global Derivatives REST: {derivativesRest.Discover().TypeName}");
+Console.WriteLine($"Global Derivatives WebSocket: {derivativesSocket.Discover().TypeName}");
+
 // Use a narrow V2 capability and populate the normalized spot symbol catalog.
 IGetSpotSymbolsRest symbolsClient = sharedRest;
 var symbols = await symbolsClient.GetSpotSymbolsAsync(new GetSymbolsRequest());

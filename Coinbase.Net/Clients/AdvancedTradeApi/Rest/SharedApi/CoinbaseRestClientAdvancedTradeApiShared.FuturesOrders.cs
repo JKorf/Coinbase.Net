@@ -359,58 +359,32 @@ namespace Coinbase.Net.Clients.AdvancedTradeApi
         async Task<IExchangeCallResult<SharedPosition[]>> IGetPositions.GetPositionsAsync(GetPositionsRequest request, CancellationToken ct)
             => await GetPositionsAsync(request, ct).ConfigureAwait(false);
 
-        public GetPositionsOptions GetPositionsOptions { get; } = new GetPositionsOptions(_exchangeName, true);
+        public GetPositionsOptions GetPositionsOptions { get; } = new GetPositionsOptions(_exchangeName, true)
+        {
+            SupportedTradingModeOverrides = [TradingMode.DeliveryLinear]
+        };
         public async Task<HttpResult<SharedPosition[]>> GetPositionsAsync(GetPositionsRequest request, CancellationToken ct)
         {
             var validationError = GetPositionsOptions.ValidateRequest(request, this);
             if (validationError != null)
                 return HttpResult.Fail<SharedPosition[]>(Exchange, validationError);
 
-            var tradingMode = request.Symbol?.TradingMode ?? request.TradingMode;
-            if (tradingMode == null || request.TradingMode == TradingMode.PerpetualLinear)
-            {
-                var portfolioId = ExchangeParameters.GetValue<string>(request.ExchangeParameters, Exchange, "PortfolioId");
-                if (portfolioId == default)
-                    return HttpResult.Fail<SharedPosition[]>(Exchange, ArgumentError.Missing("PortfolioId", "PortfolioId is required as Exchange parameter for retrieving Perpetual futures balances"));
+            var result = await _api.Trading.GetFuturesPositionsAsync(ct: ct).ConfigureAwait(false);
+            if (!result.Success)
+                return HttpResult.Fail<SharedPosition[]>(result);
 
-                var result = await _api.Trading.GetPerpetualPositionsAsync(portfolioId, ct: ct).ConfigureAwait(false);
-                if (!result.Success)
-                    return HttpResult.Fail<SharedPosition[]>(result);
-
-                return HttpResult.Ok(result, result.Data.Positions.Select(x => 
-                    new SharedPosition(
-                        ExchangeSymbolCache.ParseSymbol(_topicFuturesId, _api.EnvironmentName, null, x.Symbol),
-                        x.Symbol,
-                        new SharedOrderQuantity(Math.Abs(x.NetQuantity)),
-                        null)
-                    {
-                        UnrealizedPnl = x.UnrealizedPnl.Value,
-                        LiquidationPrice = x.LiquidationPrice.Value == 0 ? null : x.LiquidationPrice.Value,
-                        Leverage = x.Leverage,
-                        AverageOpenPrice = x.EntryVolumeWeightedAveragePrice.Value,
-                        PositionMode = SharedPositionMode.HedgeMode,
-                        PositionSide = x.PositionSide == PositionSide.Short ? SharedPositionSide.Short : SharedPositionSide.Long
-                    }).ToArray());
-            }
-            else
-            {
-                var result = await _api.Trading.GetFuturesPositionsAsync(ct: ct).ConfigureAwait(false);
-                if (!result.Success)
-                    return HttpResult.Fail<SharedPosition[]>(result);
-
-                return HttpResult.Ok(result, result.Data.Select(x => 
-                    new SharedPosition(
-                        ExchangeSymbolCache.ParseSymbol(_topicFuturesId, _api.EnvironmentName, null, x.Symbol), 
-                        x.Symbol,
-                        new SharedOrderQuantity(Math.Abs(x.NumberOfContracts)),
-                        null)
-                    {
-                        UnrealizedPnl = x.UnrealizedPnl,
-                        AverageOpenPrice = x.AverageEntryPrice,
-                        PositionMode = SharedPositionMode.HedgeMode,
-                        PositionSide = x.PositionSide == PositionSide.Short ? SharedPositionSide.Short : SharedPositionSide.Long
-                    }).ToArray());
-            }
+            return HttpResult.Ok(result, result.Data.Select(x =>
+                new SharedPosition(
+                    ExchangeSymbolCache.ParseSymbol(_topicFuturesId, _api.EnvironmentName, null, x.Symbol),
+                    x.Symbol,
+                    new SharedOrderQuantity(Math.Abs(x.NumberOfContracts)),
+                    null)
+                {
+                    UnrealizedPnl = x.UnrealizedPnl,
+                    AverageOpenPrice = x.AverageEntryPrice,
+                    PositionMode = SharedPositionMode.HedgeMode,
+                    PositionSide = x.PositionSide == PositionSide.Short ? SharedPositionSide.Short : SharedPositionSide.Long
+                }).ToArray());
         }
 
         #endregion

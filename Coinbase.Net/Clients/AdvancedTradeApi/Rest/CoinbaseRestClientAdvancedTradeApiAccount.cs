@@ -155,67 +155,6 @@ namespace Coinbase.Net.Clients.AdvancedTradeApi
 
         #endregion
 
-        #region Delete Portfolio
-
-        /// <inheritdoc />
-        public async Task<HttpResult> AllocatePortfolioAsync(string portfolioId, string symbol, decimal quantity, string asset, CancellationToken ct = default)
-        {
-            var parameters = new Parameters(CoinbaseExchange._parameterSerializationSettings);
-            parameters.Add("portfolio_uuid", portfolioId);
-            parameters.Add("symbol", portfolioId);
-            parameters.Add("amount", quantity);
-            parameters.Add("currency", portfolioId);
-            var request = _definitions.GetOrCreate(HttpMethod.Post, _baseClient.BaseAddress, $"api/v3/brokerage/intx/allocate", CoinbaseExchange.RateLimiter.CoinbaseRestPrivate, 1, true);
-            var result = await _baseClient.SendAsync(request, parameters, ct).ConfigureAwait(false);
-            return result;
-        }
-
-        #endregion
-
-        #region Get Perpetual Portfolio Summary
-
-        /// <inheritdoc />
-        public async Task<HttpResult<CoinbasePerpetualPorfolios>> GetPerpetualPortfolioSummaryAsync(string portfolioId, CancellationToken ct = default)
-        {
-            var parameters = new Parameters(CoinbaseExchange._parameterSerializationSettings);
-            var request = _definitions.GetOrCreate(HttpMethod.Get, _baseClient.BaseAddress, $"/api/v3/brokerage/intx/portfolio/{portfolioId}", CoinbaseExchange.RateLimiter.CoinbaseRestPrivate, 1, true);
-            var result = await _baseClient.SendAsync<CoinbasePerpetualPorfolios>(request, parameters, ct).ConfigureAwait(false);
-            return result;
-        }
-
-        #endregion
-
-        #region Get Perpetual Balances
-
-        /// <inheritdoc />
-        public async Task<HttpResult<CoinbasePerpetualBalances[]>> GetPerpetualBalancesAsync(string portfolioId, CancellationToken ct = default)
-        {
-            var parameters = new Parameters(CoinbaseExchange._parameterSerializationSettings);
-            var request = _definitions.GetOrCreate(HttpMethod.Get, _baseClient.BaseAddress, $"/api/v3/brokerage/intx/balances/{portfolioId}", CoinbaseExchange.RateLimiter.CoinbaseRestPrivate, 1, true);
-            var result = await _baseClient.SendAsync<CoinbasePerpetualBalancesWrapper>(request, parameters, ct).ConfigureAwait(false);
-            if (!result.Success)
-                return HttpResult.Fail<CoinbasePerpetualBalances[]>(result);
-
-            return HttpResult.Ok(result, result.Data.PortfolioBalances);
-        }
-
-        #endregion
-
-        #region Set Perpetual Multi Asset Collateral Mode
-
-        /// <inheritdoc />
-        public async Task<HttpResult<CoinbaseMultiAssetMode>> SetPerpetualMultiAssetCollateralModeAsync(string portfolioId, bool enabled, CancellationToken ct = default)
-        {
-            var parameters = new Parameters(CoinbaseExchange._parameterSerializationSettings);
-            parameters.Add("portfolio_uuid", portfolioId);
-            parameters.Add("multi_asset_collateral_enabled", enabled);
-            var request = _definitions.GetOrCreate(HttpMethod.Post, _baseClient.BaseAddress, $"/api/v3/brokerage/intx/multi_asset_collateral", CoinbaseExchange.RateLimiter.CoinbaseRestPrivate, 1, true);
-            var result = await _baseClient.SendAsync<CoinbaseMultiAssetMode>(request, parameters, ct).ConfigureAwait(false);
-            return result;
-        }
-
-        #endregion
-
         #region Get Futures Balance Summary
 
         /// <inheritdoc />

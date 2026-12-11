@@ -96,7 +96,9 @@ namespace Microsoft.Extensions.DependencyInjection
                 ICoinbaseSharedApiClient,
                 CoinbaseSharedApiClient>(sharedApis => sharedApis
                     .Add(client => client.AdvancedTradeRest)
+                    .Add(client => client.GlobalDerivativesRest)
                     .Add(client => client.AdvancedTradeSocket)
+                    .Add(client => client.GlobalDerivativesSocket)
                     );
 
             return services;

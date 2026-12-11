@@ -1,5 +1,6 @@
 using Coinbase.Net.Interfaces.Clients.AdvancedTradeApi;
 using Coinbase.Net.Interfaces.Clients.ExchangeApi;
+using Coinbase.Net.Interfaces.Clients.GlobalDerivativesApi;
 using CryptoExchange.Net.Authentication;
 using CryptoExchange.Net.Interfaces.Clients;
 using CryptoExchange.Net.Objects.Options;
@@ -22,5 +23,10 @@ namespace Coinbase.Net.Interfaces.Clients
         /// </summary>
         /// <see cref="ICoinbaseRestClientExchangeApi"/>
         public ICoinbaseRestClientExchangeApi ExchangeApi { get; }
+
+        /// <summary>
+        /// Global Derivatives endpoints on Coinbase's Deribit-powered gateway
+        /// </summary>
+        public ICoinbaseRestClientGlobalDerivativesApi GlobalDerivativesApi { get; }
     }
 }

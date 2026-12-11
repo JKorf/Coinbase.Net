@@ -8,6 +8,8 @@ using CryptoExchange.Net.Clients;
 using Coinbase.Net.Interfaces.Clients.AdvancedTradeApi;
 using Coinbase.Net.Clients.AdvancedTradeApi;
 using Coinbase.Net.Clients.ExchangeApi;
+using Coinbase.Net.Clients.GlobalDerivativesApi;
+using Coinbase.Net.Interfaces.Clients.GlobalDerivativesApi;
 using Coinbase.Net.Interfaces.Clients.ExchangeApi;
 using Microsoft.Extensions.Options;
 using CryptoExchange.Net.Objects.Options;
@@ -19,10 +21,12 @@ namespace Coinbase.Net.Clients
     {
         #region Api clients
 
-         /// <inheritdoc />
+        /// <inheritdoc />
         public ICoinbaseRestClientAdvancedTradeApi AdvancedTradeApi { get; }
-         /// <inheritdoc />
+        /// <inheritdoc />
         public ICoinbaseRestClientExchangeApi ExchangeApi { get; }
+        /// <inheritdoc />
+        public ICoinbaseRestClientGlobalDerivativesApi GlobalDerivativesApi { get; }
 
         #endregion
 
@@ -49,6 +53,7 @@ namespace Coinbase.Net.Clients
 
             AdvancedTradeApi = AddApiClient(new CoinbaseRestClientAdvancedTradeApi(this, loggerFactory, httpClient, options.Value));
             ExchangeApi = AddApiClient(new CoinbaseRestClientExchangeApi(this, loggerFactory, httpClient, options.Value));
+            GlobalDerivativesApi = AddApiClient(new CoinbaseRestClientGlobalDerivativesApi(this, loggerFactory, httpClient, options.Value));
         }
 
         #endregion

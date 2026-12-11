@@ -16,7 +16,7 @@ namespace Coinbase.Net.Enums
         [Map("EQUITY")]
         Equity,
         /// <summary>
-        /// ["<c>EQUITY</c>"] Equity ETF
+        /// ["<c>EQUITY_ETF</c>"] Equity ETF
         /// </summary>
         [Map("EQUITY_ETF")]
         EquityEtf,

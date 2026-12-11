@@ -35,11 +35,17 @@ namespace Coinbase.Net.Objects.Options
         /// </summary>
         public RestApiOptions ExchangeOptions { get; private set; } = new RestApiOptions();
 
+        /// <summary>
+        /// Global Derivatives API options
+        /// </summary>
+        public RestApiOptions GlobalDerivativesOptions { get; private set; } = new RestApiOptions();
+
         internal CoinbaseRestOptions Set(CoinbaseRestOptions targetOptions)
         {
             targetOptions = base.Set<CoinbaseRestOptions>(targetOptions);
             targetOptions.AdvancedTradeOptions = AdvancedTradeOptions.Set(targetOptions.AdvancedTradeOptions);
             targetOptions.ExchangeOptions = ExchangeOptions.Set(targetOptions.ExchangeOptions);
+            targetOptions.GlobalDerivativesOptions = GlobalDerivativesOptions.Set(targetOptions.GlobalDerivativesOptions);
             return targetOptions;
         }
     }

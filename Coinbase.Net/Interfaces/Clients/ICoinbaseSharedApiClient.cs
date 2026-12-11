@@ -1,4 +1,5 @@
 using Coinbase.Net.Interfaces.Clients.AdvancedTradeApi;
+using Coinbase.Net.Interfaces.Clients.GlobalDerivativesApi;
 using CryptoExchange.Net.SharedApis;
 
 namespace Coinbase.Net.Interfaces.Clients
@@ -14,8 +15,18 @@ namespace Coinbase.Net.Interfaces.Clients
         ICoinbaseRestClientAdvancedTradeSharedApi AdvancedTradeRest { get; }
 
         /// <summary>
+        /// Global Derivatives Shared REST API
+        /// </summary>
+        ICoinbaseRestClientGlobalDerivativesSharedApi GlobalDerivativesRest { get; }
+
+        /// <summary>
         /// WebSocket shared API implementations
         /// </summary>
         ICoinbaseSocketClientAdvancedTradeSharedApi AdvancedTradeSocket { get; }
+
+        /// <summary>
+        /// Global Derivatives Shared WebSocket API
+        /// </summary>
+        ICoinbaseSocketClientGlobalDerivativesSharedApi GlobalDerivativesSocket { get; }
     }
 }

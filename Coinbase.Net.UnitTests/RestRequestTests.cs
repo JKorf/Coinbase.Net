@@ -51,8 +51,6 @@ namespace Coinbase.Net.UnitTests
             await tester.ValidateAsync(client => client.AdvancedTradeApi.Account.GetTransactionsAsync("123"), "GetTransactions");
             await tester.ValidateAsync(client => client.AdvancedTradeApi.Account.GetTransactionAsync("123", "123"), "GetTransaction", "data");
             await tester.ValidateAsync(client => client.AdvancedTradeApi.Account.GetDepositAddressesAsync("123"), "GetDepositAddresses");
-            await tester.ValidateAsync(client => client.AdvancedTradeApi.Account.GetPerpetualBalancesAsync("123"), "GetPerpetualBalances", "portfolio_balances");
-            await tester.ValidateAsync(client => client.AdvancedTradeApi.Account.SetPerpetualMultiAssetCollateralModeAsync("123", true), "SetPerpetualMultiAssetCollateralMode");
             await tester.ValidateAsync(client => client.AdvancedTradeApi.Account.GetFuturesBalanceSummaryAsync(), "GetFuturesBalanceSummary", nestedJsonProperty: "balance_summary");
             await tester.ValidateAsync(client => client.AdvancedTradeApi.Account.SetFuturesIntradayMarginSettingAsync(IntradayMargin.Standard), "SetIntradayMarginSetting");
             await tester.ValidateAsync(client => client.AdvancedTradeApi.Account.GetFuturesIntradayMarginSettingAsync(), "GetIntradayMarginSetting");
@@ -104,7 +102,6 @@ namespace Coinbase.Net.UnitTests
             await tester.ValidateAsync(client => client.AdvancedTradeApi.Trading.GetUserTradesAsync(), "GetUserTrades");
             await tester.ValidateAsync(client => client.AdvancedTradeApi.Trading.ClosePositionAsync("ETH-USDT", 1), "ClosePosition", ignoreProperties: new List<string> { "order_configuration" });
             await tester.ValidateAsync(client => client.AdvancedTradeApi.Trading.GetFuturesPositionsAsync(), "GetFuturesPositions", nestedJsonProperty: "positions");
-            await tester.ValidateAsync(client => client.AdvancedTradeApi.Trading.GetPerpetualPositionAsync("123", "BTC-PERP-INTX"), "GetPerpetualPosition", "position");
         }
 
         private bool IsAuthenticated(IHttpResult result)

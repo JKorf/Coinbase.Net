@@ -1,6 +1,6 @@
 # Coinbase.Net
 
-> A .NET client library for Coinbase Advanced Trade, selected Coinbase App endpoints, and Coinbase Exchange market data.
+> A .NET client library for Coinbase Advanced Trade spot and US derivatives, the Global Derivatives gateway, selected Coinbase App endpoints, and Coinbase Exchange market data.
 
 ## Library usage
 
@@ -8,6 +8,11 @@
 - [API surfaces](.claude/skills/coinbase-net/references/api-surfaces.md): Client roots, intent-to-method routing, and Shared APIs.
 - [Usage examples](.claude/skills/coinbase-net/references/usage.md): Authentication, REST, WebSockets, and dependency injection.
 - [Operational considerations](.claude/skills/coinbase-net/references/safety.md): Credentials, order handling, and retry decisions.
+
+## Global Derivatives
+
+- [REST and WebSocket routing](.claude/skills/coinbase-net/references/api-surfaces.md#global-derivatives-rest): Gateway market data, accounts, trading, subscriptions, and Shared API capabilities.
+- [Global Derivatives example](Examples/ai-friendly/06-global-derivatives.cs): Instrument discovery, REST and WebSocket reads, and credential-gated account and user streams.
 
 ## Repository and reference
 

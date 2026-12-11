@@ -128,66 +128,6 @@ namespace Coinbase.Net.Interfaces.Clients.AdvancedTradeApi
         Task<HttpResult> DeletePortfolioAsync(string portfolioId, CancellationToken ct = default);
 
         /// <summary>
-        /// Allocate portfolio funds to a sub-portfolio on Intx Portfolio
-        /// <para>
-        /// Docs:<br />
-        /// <a href="https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/perpetuals/allocate-portfolio" /><br />
-        /// Endpoint:<br />
-        /// POST /api/v3/brokerage/intx/allocate
-        /// </para>
-        /// </summary>
-        /// <param name="portfolioId">["<c>portfolio_uuid</c>"] Portfolio id</param>
-        /// <param name="symbol">["<c>symbol</c>"] Symbol</param>
-        /// <param name="quantity">["<c>amount</c>"] Quantity to be allocated for the specified isolated position.</param>
-        /// <param name="asset">["<c>currency</c>"] The asset to be allocated for the specific isolated position</param>
-        /// <param name="ct">Cancellation token</param>
-        /// <returns></returns>
-        Task<HttpResult> AllocatePortfolioAsync(string portfolioId, string symbol, decimal quantity, string asset, CancellationToken ct = default);
-
-        /// <summary>
-        /// Get a summary of your Perpetuals portfolio
-        /// <para>
-        /// Docs:<br />
-        /// <a href="https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/perpetuals/get-perpetuals-portfolio-summary" /><br />
-        /// Endpoint:<br />
-        /// GET /api/v3/brokerage/intx/portfolio/{portfolioId}
-        /// </para>
-        /// </summary>
-        /// <param name="portfolioId">["<c>portfolioId</c>"] Portfolio uuid</param>
-        /// <param name="ct">Cancellation token</param>
-        /// <returns></returns>
-        Task<HttpResult<CoinbasePerpetualPorfolios>> GetPerpetualPortfolioSummaryAsync(string portfolioId, CancellationToken ct = default);
-
-        /// <summary>
-        /// Get balances of a Perpetual futures portfolio
-        /// <para>
-        /// Docs:<br />
-        /// <a href="https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/perpetuals/get-portfolio-balances" /><br />
-        /// Endpoint:<br />
-        /// GET /api/v3/brokerage/intx/balances/{portfolioId}
-        /// </para>
-        /// </summary>
-        /// <param name="portfolioId">["<c>portfolioId</c>"] Portfolio uuid</param>
-        /// <param name="ct">Cancellation token</param>
-        /// <returns></returns>
-        Task<HttpResult<CoinbasePerpetualBalances[]>> GetPerpetualBalancesAsync(string portfolioId, CancellationToken ct = default);
-
-        /// <summary>
-        /// Set multi asset collateral mode
-        /// <para>
-        /// Docs:<br />
-        /// <a href="https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/perpetuals/opt-in-or-out" /><br />
-        /// Endpoint:<br />
-        /// POST /api/v3/brokerage/intx/multi_asset_collateral
-        /// </para>
-        /// </summary>
-        /// <param name="portfolioId">["<c>portfolio_uuid</c>"] Portfolio uuid</param>
-        /// <param name="enabled">["<c>multi_asset_collateral_enabled</c>"] Enabled</param>
-        /// <param name="ct">Cancellation token</param>
-        /// <returns></returns>
-        Task<HttpResult<CoinbaseMultiAssetMode>> SetPerpetualMultiAssetCollateralModeAsync(string portfolioId, bool enabled, CancellationToken ct = default);
-
-        /// <summary>
         /// Get delivery futures balance summary
         /// <para>
         /// Docs:<br />

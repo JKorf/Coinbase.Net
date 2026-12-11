@@ -43,7 +43,11 @@ namespace Coinbase.Net.Clients.AdvancedTradeApi
         #endregion
 
         #region constructor/destructor
-        internal CoinbaseRestClientAdvancedTradeApi(CoinbaseRestClient baseClient, ILoggerFactory? loggerFactory, HttpClient? httpClient, CoinbaseRestOptions options)
+        internal CoinbaseRestClientAdvancedTradeApi(
+            CoinbaseRestClient baseClient,
+            ILoggerFactory? loggerFactory,
+            HttpClient? httpClient,
+            CoinbaseRestOptions options)
             : base(loggerFactory, CoinbaseExchange.Metadata.Id, httpClient, options.Environment.RestClientAddress, options, options.AdvancedTradeOptions)
         {
             Account = new CoinbaseRestClientAdvancedTradeApiAccount(this);

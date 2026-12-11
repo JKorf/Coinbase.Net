@@ -8,12 +8,18 @@
 | --- | --- |
 | `client.AdvancedTradeApi.ExchangeData` | Products, books, candles, trades, prices, assets, exchange rates |
 | `client.AdvancedTradeApi.Account` | Accounts, portfolios, derivatives balances/settings, fees, key permissions, and Coinbase App payment/deposit/withdrawal operations |
-| `client.AdvancedTradeApi.Trading` | Orders, fills, position closing, futures and perpetual positions |
+| `client.AdvancedTradeApi.Trading` | Spot and US derivatives orders, fills, and positions |
+| `client.GlobalDerivativesApi.Account` | Global Derivatives balances, subaccounts, margin, and transaction history |
+| `client.GlobalDerivativesApi.Trading` | Global Derivatives orders, fills, positions, and combo trading |
+| `client.GlobalDerivativesApi.ExchangeData` | Global Derivatives instruments, books, tickers, trades, candles, indexes, and funding |
+| `socketClient.GlobalDerivativesApi.ExchangeData` | Global Derivatives public streams and order-book snapshots |
+| `socketClient.GlobalDerivativesApi.Trading` | Global Derivatives order requests and user changes |
+| `socketClient.GlobalDerivativesApi.Account` | Global Derivatives portfolio and isolated-margin portfolio streams |
 | `client.ExchangeApi.ExchangeData` | Coinbase Exchange time, currencies, and products |
 | `socketClient.AdvancedTradeApi` | Advanced Trade public and authenticated streams |
 | `socketClient.ExchangeApi` | Coinbase Exchange public streams |
 
-Native product IDs use dashes, for example `ETH-USD`, `BTC-USD`, and `ETH-USDT`. Select actual derivative product IDs from product metadata. REST candles use `KlineInterval`; product selection uses `SymbolType`. Coinbase App endpoints remain under `AdvancedTradeApi.Account`, with account UUIDs distinct from portfolio IDs.
+Advanced Trade product IDs include `ETH-USD`. Global Derivatives instruments include `BTC_USDC-PERPETUAL`. Discover symbols on the selected API. Coinbase App endpoints use account UUIDs under `AdvancedTradeApi.Account`, and Global Derivatives subaccount operations use numeric IDs.
 
 ## Advanced Trade Market Data REST
 
@@ -78,14 +84,10 @@ Coinbase App deposit, withdrawal, transaction, and address endpoints are exposed
 | Get deposit addresses | `client.AdvancedTradeApi.Account.GetDepositAddressesAsync(accountId)` |
 | Get one deposit address | `client.AdvancedTradeApi.Account.GetDepositAddressAsync(accountId, addressId)` |
 
-## Futures And Perpetual Account REST
+## US Derivatives Account REST
 
 | User intent | Coinbase.Net member |
 |---|---|
-| Allocate portfolio funds | `client.AdvancedTradeApi.Account.AllocatePortfolioAsync(...)` |
-| Get perpetual portfolio summary | `client.AdvancedTradeApi.Account.GetPerpetualPortfolioSummaryAsync(portfolioId)` |
-| Get perpetual balances | `client.AdvancedTradeApi.Account.GetPerpetualBalancesAsync(portfolioId)` |
-| Set perpetual multi-asset collateral mode | `client.AdvancedTradeApi.Account.SetPerpetualMultiAssetCollateralModeAsync(portfolioId, enabled)` |
 | Get futures balance summary | `client.AdvancedTradeApi.Account.GetFuturesBalanceSummaryAsync()` |
 | Set futures intraday margin setting | `client.AdvancedTradeApi.Account.SetFuturesIntradayMarginSettingAsync(setting)` |
 | Get futures intraday margin setting | `client.AdvancedTradeApi.Account.GetFuturesIntradayMarginSettingAsync()` |
@@ -110,10 +112,29 @@ Coinbase App deposit, withdrawal, transaction, and address endpoints are exposed
 | Close position | `client.AdvancedTradeApi.Trading.ClosePositionAsync(symbol, quantity)` |
 | Get futures positions | `client.AdvancedTradeApi.Trading.GetFuturesPositionsAsync()` |
 | Get one futures position | `client.AdvancedTradeApi.Trading.GetFuturesPositionAsync(symbol)` |
-| Get perpetual positions | `client.AdvancedTradeApi.Trading.GetPerpetualPositionsAsync(portfolioId)` |
-| Get one perpetual position | `client.AdvancedTradeApi.Trading.GetPerpetualPositionAsync(portfolioId, symbol)` |
 
 For order placement, check both `result.Success` and `result.Data.Success` before reading `SuccessResponse`.
+
+## Global Derivatives REST
+
+Use Coinbase CDP credentials with `CoinbaseRestClient.GlobalDerivativesApi`. The client exchanges a CDP JWT for a gateway access token. Use instrument names such as `BTC_USDC-PERPETUAL` and numeric gateway subaccount IDs. Use `AdvancedTradeApi.Account.TransferPortfolioFundsAsync` for Coinbase portfolio funding. See the [Coinbase gateway authentication reference](https://docs.cdp.coinbase.com/api-reference/coinbase-deribit-app-api/rest-api/authentication/post-publicauth).
+
+| User intent | Coinbase.Net member |
+|---|---|
+| List futures instruments | `client.GlobalDerivativesApi.ExchangeData.GetSymbolsAsync("USDC", CoinbaseDerivativesSymbolKind.Future)` |
+| Get a ticker | `client.GlobalDerivativesApi.ExchangeData.GetTickerAsync("BTC_USDC-PERPETUAL")` |
+| Get an order book | `client.GlobalDerivativesApi.ExchangeData.GetOrderBookAsync("BTC_USDC-PERPETUAL", depth: 10)` |
+| Submit a limit buy | `client.GlobalDerivativesApi.Trading.PlaceBuyOrderAsync(symbol, quantity: quantity, orderType: CoinbaseDerivativesOrderType.Limit, price: price)` |
+| Cancel an order | `client.GlobalDerivativesApi.Trading.CancelOrderAsync(orderId)` |
+| Get historical funding rates | `client.GlobalDerivativesApi.ExchangeData.GetFundingRateHistoryAsync(symbol, startTime, endTime)` |
+| Get leverage for an instrument | `client.GlobalDerivativesApi.Account.GetLeverageAsync(symbol)` |
+| Set leverage for an instrument | `client.GlobalDerivativesApi.Trading.SetLeverageAsync(symbol, leverage)` |
+| Get a per-asset account summary | `client.GlobalDerivativesApi.Account.GetAccountSummaryAsync("USDC")` |
+| Get account and balance summaries | `client.GlobalDerivativesApi.Account.GetAccountSummariesAsync()` |
+| Preview a margin model change | `client.GlobalDerivativesApi.Account.ChangeMarginModelAsync(CoinbaseDerivativesMarginModel.CrossStandard, dryRun: true)` |
+| Transfer funds to a subaccount | `client.GlobalDerivativesApi.Account.TransferBetweenSubaccountsAsync(asset, quantity, destinationId, nonce: nonce)` |
+| Get open derivatives positions | `client.GlobalDerivativesApi.Trading.GetPositionsAsync()` |
+| Get the position for one instrument | `client.GlobalDerivativesApi.Trading.GetPositionAsync("BTC_USDC-PERPETUAL")` |
 
 ## Coinbase Exchange REST
 
@@ -152,9 +173,29 @@ Advanced Trade kline WebSocket updates are always 5-minute candles; use REST `Ge
 | Subscribe Exchange batched ticker | `socketClient.ExchangeApi.SubscribeToBatchedTickerUpdatesAsync("ETH-USD", handler)` |
 | Subscribe Exchange level2 order book | `socketClient.ExchangeApi.SubscribeToOrderBookUpdatesAsync("ETH-USD", onSnapshot, onUpdate)` |
 
+## Global Derivatives WebSocket
+
+Use gateway symbols such as `BTC_USDC-PERPETUAL`. Private streams and order requests require credentials on the socket client. The client handles gateway authentication on the connection. For channel details, see the [Coinbase WebSocket specification](https://docs.cdp.coinbase.com/api-reference/coinbase-deribit-app-api/adv-starbase-asyncapi.json).
+
+| User intent | Coinbase.Net member |
+| --- | --- |
+| Subscribe to tickers | `socketClient.GlobalDerivativesApi.ExchangeData.SubscribeToTickerUpdatesAsync(symbol, handler)` |
+| Subscribe to best bid and ask | `socketClient.GlobalDerivativesApi.ExchangeData.SubscribeToQuoteUpdatesAsync(symbol, handler)` |
+| Subscribe to incremental book updates | `socketClient.GlobalDerivativesApi.ExchangeData.SubscribeToOrderBookUpdatesAsync(symbol, handler)` |
+| Get an order book snapshot | `socketClient.GlobalDerivativesApi.ExchangeData.GetOrderBookAsync(symbol, depth: 10)` |
+| Subscribe to candles | `socketClient.GlobalDerivativesApi.ExchangeData.SubscribeToKlineUpdatesAsync(symbol, CoinbaseDerivativesKlineInterval.OneMinute, handler)` |
+| Subscribe to orders, fills, and positions | `socketClient.GlobalDerivativesApi.Trading.SubscribeToUserChangesUpdatesAsync(symbol, handler)` |
+| Subscribe to isolated-margin user changes | `socketClient.GlobalDerivativesApi.Trading.SubscribeToIsolatedUserChangesUpdatesAsync(symbol, handler)` |
+| Subscribe to portfolio balances and margin | `socketClient.GlobalDerivativesApi.Account.SubscribeToPortfolioUpdatesAsync("USDC", handler)` |
+| Subscribe to isolated portfolios | `socketClient.GlobalDerivativesApi.Account.SubscribeToIsolatedPortfolioUpdatesAsync("USDC", handler)` |
+| Submit a limit buy | `socketClient.GlobalDerivativesApi.Trading.PlaceBuyOrderAsync(symbol, quantity: quantity, orderType: CoinbaseDerivativesOrderType.Limit, price: price)` |
+| Edit or cancel an order | `socketClient.GlobalDerivativesApi.Trading.EditOrderAsync(orderId, quantity: quantity, price: price)` or `CancelOrderAsync(orderId)` |
+
+Gateway book updates carry sequence numbers. Candlestick streams accept a `CoinbaseDerivativesKlineInterval`.
+
 ## Shared API V2
 
-Use `client.AdvancedTradeApi.SharedApi` and `socketClient.AdvancedTradeApi.SharedApi`. The DI aggregate `ICoinbaseSharedApiClient` exposes `AdvancedTradeRest` and `AdvancedTradeSocket`. There is no Exchange API Shared API surface.
+Use `client.AdvancedTradeApi.SharedApi` for Advanced Trade REST and `socketClient.AdvancedTradeApi.SharedApi` for Advanced Trade streams. Use `client.GlobalDerivativesApi.SharedApi` for Global Derivatives linear perpetuals. It exposes market data, balances, positions, fees, ledger, leverage, funding, orders, and fills. The DI aggregate `ICoinbaseSharedApiClient` exposes `AdvancedTradeRest`, `GlobalDerivativesRest`, `AdvancedTradeSocket`, and `GlobalDerivativesSocket`.
 
 | Intent | Representative capabilities |
 | --- | --- |
@@ -167,24 +208,24 @@ Use `client.AdvancedTradeApi.SharedApi` and `socketClient.AdvancedTradeApi.Share
 | Public socket streams | `ISubscribeKlinesSocket`, `ISubscribeTickerSocket`, `ISubscribeTradesSocket` |
 | Private socket streams | `ISubscribeSpotOrdersSocket`, `ISubscribeFuturesOrdersSocket`, `ISubscribePositionsSocket` |
 
-Shared sockets do not expose an order-book subscription capability or socket order placement. Use the native order-book stream or a maintained local book where required. Native account and derivatives features are broader than the shared interfaces.
+The Global Derivatives Shared WebSocket surface covers order book snapshots (`IGetOrderBookSocket`), snapshot and incremental book streams (`ISubscribeOrderBookSocket` and `ISubscribeIncrementalOrderBookSocket`), market data, balances, positions, fills, and order updates. It also exposes futures placement, editing, and cancellation through `IPlaceFuturesOrderSocket`, `IEditFuturesOrderSocket`, and `ICancelFuturesOrderSocket` and their supported variants.
 
 For dynamic selection, call the aggregate's `GetCapability` with a typed descriptor such as `SharedCapabilities.Tickers.GetTicker.Rest` and the required trading mode. Check for a missing match before accessing `Capability` and `Options`. Use `GetCapabilities` for matching implementations and `Discover()` for operation metadata. With multiple exchanges registered, resolve `IEnumerable<TCapability>` and select by exchange and supported mode.
 
 ### Catalogs, quantities, and prerequisites
 
-Use `IGetSpotSymbolsRest.GetSpotSymbolsAsync(new GetSymbolsRequest())` and `IGetFuturesSymbolsRest.GetFuturesSymbolsAsync(new GetSymbolsRequest())`. After a successful request, read `SpotSymbolCatalog` or `FuturesSymbolCatalog`. Requests support base/quote asset type and subtype filters; results provide `DisplayName`, trading constraints, and classifications (`Crypto`, `Fiat`, `TradFi`; applicable `StableCoin`, `Equity`, `Commodity` subtypes). Shared trading modes include spot, perpetual linear, and delivery linear as supported by the chosen operation. Futures symbol retrieval defaults to perpetual products; explicitly select `TradingMode.DeliveryLinear` when requesting expiring futures. A successful catalog population does not imply every product family was fetched. Follow the account endpoint's pagination cursor when collecting all accounts.
+Use `IGetSpotSymbolsRest.GetSpotSymbolsAsync(new GetSymbolsRequest())` and `IGetFuturesSymbolsRest.GetFuturesSymbolsAsync(new GetSymbolsRequest())`. After a successful request, read `SpotSymbolCatalog` or `FuturesSymbolCatalog`. Requests support base/quote asset type and subtype filters; results provide `DisplayName`, trading constraints, and classifications (`Crypto`, `Fiat`, `TradFi`; applicable `StableCoin`, `Equity`, `Commodity` subtypes). Shared trading modes include spot, perpetual linear, and delivery linear as supported by the chosen operation. For expiring US futures, select the Advanced Trade Shared API and request `TradingMode.DeliveryLinear`. The Global Derivatives Shared surface supports `TradingMode.PerpetualLinear`. A successful catalog population does not imply every product family was fetched. Follow the account endpoint's pagination cursor when collecting all accounts.
 
-Quantity-bearing shared models use `SharedOrderQuantity`. Spot limit orders and market sells use base quantity; spot market buys support base or quote quantities. Futures placement capabilities use contract quantities through `QuantityInContracts`. Shared order books report `SharedQuantityType.BaseAsset`. Inspect each capability's quantity options rather than assuming order-book and order quantities have the same units.
+Quantity-bearing shared models use `SharedOrderQuantity`. Spot limit orders and market sells use base quantity; spot market buys support base or quote quantities. Advanced Trade Shared futures placement uses `QuantityInContracts`. Global Derivatives Shared futures placement uses `SharedQuantity.Base(quantity)`. Shared order books report `SharedQuantityType.BaseAsset`. Inspect each capability's quantity options rather than assuming order-book and order quantities have the same units.
 
-Perpetual balance and position requests require `PortfolioId` in `ExchangeParameters`. Deposit/address/withdrawal workflows can accept `AccountId`; when the library cannot resolve the asset account, provide it explicitly. Read the selected capability's exchange parameter rules rather than substituting a portfolio ID for an account ID.
+Select `GlobalDerivativesRest` or `GlobalDerivativesSocket` on the DI aggregate to explicitly target the gateway for capabilities shared with Advanced Trade. Deposit/address/withdrawal workflows can accept `AccountId`; when the library cannot resolve the asset account, provide it explicitly. Read the selected capability's exchange parameter rules rather than substituting a portfolio ID for an account ID.
 
-Shared futures placement does not support `PositionSide`, inline `StopLossPrice`, or inline `TakeProfitPrice`. Reduce-only futures placement is supported through the market close-position path; non-market reduce-only requests are rejected. Use the native endpoints for Coinbase-specific order configurations and portfolio operations.
+Advanced Trade Shared futures placement does not support `PositionSide`, inline `StopLossPrice`, or inline `TakeProfitPrice`. Reduce-only futures placement is supported through the market close-position path; non-market reduce-only requests are rejected. Use the native endpoints for Coinbase-specific order configurations and portfolio operations.
 
-Shared REST returns `HttpResult<T>` / `HttpResult`, subscriptions return `WebSocketResult<UpdateSubscription>`, and non-I/O symbol/cache helpers can return `ExchangeCallResult<T>`.
+Shared REST returns `HttpResult<T>` or `HttpResult`. Gateway socket requests return `QueryResult<T>` or `QueryResult`, and subscriptions return `WebSocketResult<UpdateSubscription>`. Symbol catalog helpers can return `ExchangeCallResult<T>`.
 
 ## Environments and source navigation
 
-`CoinbaseEnvironment.Live` is the built-in environment. `CreateCustom` requires Advanced Trade REST, Exchange REST, Advanced Trade public/private socket, and Exchange public socket addresses. A custom configuration does not itself supply a testnet.
+`CoinbaseEnvironment.Live` is the built-in environment. `CreateCustom` requires Advanced Trade REST, Exchange REST, Advanced Trade public/private socket, and Exchange public socket addresses. The Global Derivatives overload also accepts gateway REST and public/private WebSocket base addresses. Supply the WebSocket base addresses without the `/ws/api/v2` path.
 
 Checkout-only: [public interfaces](../../../../Coinbase.Net/Interfaces/Clients/), [authentication provider](../../../../Coinbase.Net/CoinbaseAuthenticationProvider.cs), [local order books](../../../../Coinbase.Net/SymbolOrderBooks/), and [tracker factory](../../../../Coinbase.Net/CoinbaseTrackerFactory.cs).

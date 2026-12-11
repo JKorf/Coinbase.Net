@@ -10,6 +10,11 @@ For library development, use this file. For code that consumes the library, read
 - [Unit tests](Coinbase.Net.UnitTests/): request/response fixtures, subscription validation, and example compilation.
 - [AI-friendly examples](Examples/ai-friendly/): complete consumer programs.
 
+## Coinbase API routing
+
+- Use `AdvancedTradeApi` for spot, US derivatives, and Coinbase App portfolio funding. Use `GlobalDerivativesApi` for the derivatives gateway on both REST and WebSocket clients.
+- When documenting gateway methods, verify the signatures in the [Global Derivatives interfaces](Coinbase.Net/Interfaces/Clients/GlobalDerivativesApi/) and keep the [routing reference](.claude/skills/coinbase-net/references/api-surfaces.md) and [gateway example](Examples/ai-friendly/06-global-derivatives.cs) in sync.
+
 ## Build and validation
 
 Run commands from the repository root. Use the SDK configured in the [build workflow](.github/workflows/dotnet.yml); targets and dependencies are defined in the [library project](Coinbase.Net/Coinbase.Net.csproj).

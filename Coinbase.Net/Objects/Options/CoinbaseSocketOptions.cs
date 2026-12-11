@@ -44,11 +44,17 @@ namespace Coinbase.Net.Objects.Options
         public SocketApiOptions AdvancedTradeOptions { get; private set; } = new SocketApiOptions();
 
 
+        /// <summary>
+        /// Global Derivatives API options
+        /// </summary>
+        public SocketApiOptions GlobalDerivativesOptions { get; private set; } = new SocketApiOptions();
+
         internal CoinbaseSocketOptions Set(CoinbaseSocketOptions targetOptions)
         {
             targetOptions = base.Set<CoinbaseSocketOptions>(targetOptions);
             targetOptions.SymbolsUsdcReplaceFilter = SymbolsUsdcReplaceFilter;
             targetOptions.AdvancedTradeOptions = AdvancedTradeOptions.Set(targetOptions.AdvancedTradeOptions);
+            targetOptions.GlobalDerivativesOptions = GlobalDerivativesOptions.Set(targetOptions.GlobalDerivativesOptions);
             return targetOptions;
         }
     }

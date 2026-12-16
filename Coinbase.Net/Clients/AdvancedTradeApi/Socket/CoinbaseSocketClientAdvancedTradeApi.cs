@@ -32,7 +32,7 @@ namespace Coinbase.Net.Clients.AdvancedTradeApi
     /// </summary>
     internal partial class CoinbaseSocketClientAdvancedTradeApi : SocketApiClient<CoinbaseEnvironment, CoinbaseAuthenticationProvider, CoinbaseCredentials>, ICoinbaseSocketClientAdvancedTradeApi
     {
-        private readonly CoinbaseSocketClientAdvancedTradeSharedApi _sharedApi;
+        private readonly Lazy<CoinbaseSocketClientAdvancedTradeSharedApi> _sharedApi;
 
         public new CoinbaseSocketOptions ClientOptions => (CoinbaseSocketOptions)base.ClientOptions;
 
@@ -46,7 +46,7 @@ namespace Coinbase.Net.Clients.AdvancedTradeApi
         {
             EnforceSequenceNumbers = true;
 
-            _sharedApi = new CoinbaseSocketClientAdvancedTradeSharedApi(this);
+            _sharedApi = new(() => new CoinbaseSocketClientAdvancedTradeSharedApi(this));
         }
         #endregion
 
@@ -327,9 +327,9 @@ namespace Coinbase.Net.Clients.AdvancedTradeApi
         }
 
         /// <inheritdoc />
-        public ICoinbaseSocketClientAdvancedTradeApiShared SharedClient => _sharedApi;
+        public ICoinbaseSocketClientAdvancedTradeApiShared SharedClient => _sharedApi.Value;
         /// <inheritdoc />
-        public ICoinbaseSocketClientAdvancedTradeSharedApi SharedApi => _sharedApi;
+        public ICoinbaseSocketClientAdvancedTradeSharedApi SharedApi => _sharedApi.Value;
 
         /// <inheritdoc />
         public override string FormatSymbol(string baseAsset, string quoteAsset, TradingMode tradingMode, DateTime? deliverTime = null)

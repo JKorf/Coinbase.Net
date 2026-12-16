@@ -28,6 +28,7 @@ namespace Coinbase.Net.Clients.GlobalDerivativesApi
     internal class CoinbaseSocketClientGlobalDerivativesApi : SocketApiClient<CoinbaseEnvironment, CoinbaseAuthenticationProvider, CoinbaseCredentials>, ICoinbaseSocketClientGlobalDerivativesApi
     {
         #region fields
+        private readonly Lazy<CoinbaseSocketClientGlobalDerivativesSharedApi> _sharedApi;
         private readonly string _privateAddress;
 
         protected override ErrorMapping ErrorMapping => CoinbaseDerivativesRestMessageHandler.Errors;
@@ -60,7 +61,7 @@ namespace Coinbase.Net.Clients.GlobalDerivativesApi
             Trading = new CoinbaseSocketClientGlobalDerivativesApiTrading(this);
 
             _privateAddress = options.Environment.GlobalDerivativesSocketPrivateAddress;
-            SharedApi = new CoinbaseSocketClientGlobalDerivativesSharedApi(this);
+            _sharedApi = new(() => new CoinbaseSocketClientGlobalDerivativesSharedApi(this));
         }
         #endregion
 
@@ -74,7 +75,7 @@ namespace Coinbase.Net.Clients.GlobalDerivativesApi
             => new CoinbaseAuthenticationProvider(credentials);
 
         /// <inheritdoc />
-        public ICoinbaseSocketClientGlobalDerivativesSharedApi SharedApi { get; }
+        public ICoinbaseSocketClientGlobalDerivativesSharedApi SharedApi => _sharedApi.Value;
 
         /// <inheritdoc />
         protected override Task<Query?> GetAuthenticationRequestAsync(SocketConnection connection)

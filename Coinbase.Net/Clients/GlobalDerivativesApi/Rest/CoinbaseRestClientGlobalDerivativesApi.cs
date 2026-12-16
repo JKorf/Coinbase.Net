@@ -25,6 +25,7 @@ namespace Coinbase.Net.Clients.GlobalDerivativesApi
     internal class CoinbaseRestClientGlobalDerivativesApi : RestApiClient<CoinbaseEnvironment, CoinbaseAuthenticationProvider, CoinbaseCredentials>, ICoinbaseRestClientGlobalDerivativesApi
     {
         #region fields
+        private readonly Lazy<CoinbaseRestClientGlobalDerivativesSharedApi> _sharedApi;
 
         internal const string ApiPath = "/api/v2/";
 
@@ -47,7 +48,7 @@ namespace Coinbase.Net.Clients.GlobalDerivativesApi
         /// <inheritdoc />
         public ICoinbaseRestClientGlobalDerivativesApiTrading Trading { get; }
         /// <inheritdoc />
-        public ICoinbaseRestClientGlobalDerivativesSharedApi SharedApi { get; }
+        public ICoinbaseRestClientGlobalDerivativesSharedApi SharedApi => _sharedApi.Value;
 
         #endregion
 
@@ -69,7 +70,7 @@ namespace Coinbase.Net.Clients.GlobalDerivativesApi
             Account = new CoinbaseRestClientGlobalDerivativesApiAccount(this);
             ExchangeData = new CoinbaseRestClientGlobalDerivativesApiExchangeData(this);
             Trading = new CoinbaseRestClientGlobalDerivativesApiTrading(this);
-            SharedApi = new CoinbaseRestClientGlobalDerivativesSharedApi(this);
+            _sharedApi = new(() => new CoinbaseRestClientGlobalDerivativesSharedApi(this));
 
             StandardRequestHeaders = new Dictionary<string, string>
             {

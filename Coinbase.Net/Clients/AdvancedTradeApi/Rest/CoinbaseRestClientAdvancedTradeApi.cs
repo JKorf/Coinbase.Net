@@ -25,7 +25,7 @@ namespace Coinbase.Net.Clients.AdvancedTradeApi
     internal partial class CoinbaseRestClientAdvancedTradeApi : RestApiClient<CoinbaseEnvironment, CoinbaseAuthenticationProvider, CoinbaseCredentials>, ICoinbaseRestClientAdvancedTradeApi
     {
         #region fields 
-        private readonly CoinbaseRestClientAdvancedTradeSharedApi _sharedApi;
+        private readonly Lazy<CoinbaseRestClientAdvancedTradeSharedApi> _sharedApi;
 
         protected override IRestMessageHandler MessageHandler { get; } = new CoinbaseRestMessageHandler(CoinbaseErrors.Errors);
         protected override ErrorMapping ErrorMapping => CoinbaseErrors.Errors;
@@ -54,7 +54,7 @@ namespace Coinbase.Net.Clients.AdvancedTradeApi
             ExchangeData = new CoinbaseRestClientAdvancedTradeApiExchangeData(_logger, this);
             Trading = new CoinbaseRestClientAdvancedTradeApiTrading(_logger, this);
 
-            _sharedApi = new CoinbaseRestClientAdvancedTradeSharedApi(this);
+            _sharedApi = new(() => new CoinbaseRestClientAdvancedTradeSharedApi(this));
 
             StandardRequestHeaders = new Dictionary<string, string>
             {
@@ -89,9 +89,9 @@ namespace Coinbase.Net.Clients.AdvancedTradeApi
                 => CoinbaseExchange.FormatSymbol(baseAsset, quoteAsset, tradingMode, deliverTime);
 
         /// <inheritdoc />
-        public ICoinbaseRestClientAdvancedTradeApiShared SharedClient => _sharedApi;
+        public ICoinbaseRestClientAdvancedTradeApiShared SharedClient => _sharedApi.Value;
         /// <inheritdoc />
-        public ICoinbaseRestClientAdvancedTradeSharedApi SharedApi => _sharedApi;
+        public ICoinbaseRestClientAdvancedTradeSharedApi SharedApi => _sharedApi.Value;
 
     }
 }

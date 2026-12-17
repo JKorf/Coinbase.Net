@@ -532,7 +532,7 @@ namespace Coinbase.Net.Clients.GlobalDerivativesApi
             var parameters = new Parameters(ParameterSerializationSettings.Default);
             parameters.Add("instrument_name", symbol);
             parameters.Add("depth", depth);
-            var request = _definitions.GetOrCreate(HttpMethod.Post, _baseClient.BaseAddress, CoinbaseRestClientGlobalDerivativesApi.ApiPath + "public/get_order_book");
+            var request = _definitions.GetOrCreate(HttpMethod.Post, _baseClient.BaseAddress, CoinbaseRestClientGlobalDerivativesApi.ApiPath + "public/get_order_book", CoinbaseExchange.RateLimiter.GlobalDerivativesTickerAndBook);
             var result = await _baseClient.SendAsync<CoinbaseDerivativesOrderBook>(request, parameters, ct).ConfigureAwait(false);
             return result;
         }
@@ -550,7 +550,7 @@ namespace Coinbase.Net.Clients.GlobalDerivativesApi
             var parameters = new Parameters(ParameterSerializationSettings.Default);
             parameters.Add("instrument_id", symbolId);
             parameters.Add("depth", depth);
-            var request = _definitions.GetOrCreate(HttpMethod.Post, _baseClient.BaseAddress, CoinbaseRestClientGlobalDerivativesApi.ApiPath + "public/get_order_book_by_instrument_id");
+            var request = _definitions.GetOrCreate(HttpMethod.Post, _baseClient.BaseAddress, CoinbaseRestClientGlobalDerivativesApi.ApiPath + "public/get_order_book_by_instrument_id", CoinbaseExchange.RateLimiter.GlobalDerivativesTickerAndBook);
             var result = await _baseClient.SendAsync<CoinbaseDerivativesOrderBook>(request, parameters, ct).ConfigureAwait(false);
             return result;
         }
@@ -686,7 +686,7 @@ namespace Coinbase.Net.Clients.GlobalDerivativesApi
         {
             var parameters = new Parameters(ParameterSerializationSettings.Default);
             parameters.Add("instrument_name", symbol);
-            var request = _definitions.GetOrCreate(HttpMethod.Post, _baseClient.BaseAddress, CoinbaseRestClientGlobalDerivativesApi.ApiPath + "public/ticker");
+            var request = _definitions.GetOrCreate(HttpMethod.Post, _baseClient.BaseAddress, CoinbaseRestClientGlobalDerivativesApi.ApiPath + "public/ticker", CoinbaseExchange.RateLimiter.GlobalDerivativesTickerAndBook);
             var result = await _baseClient.SendAsync<CoinbaseDerivativesTicker>(request, parameters, ct).ConfigureAwait(false);
             return result;
         }

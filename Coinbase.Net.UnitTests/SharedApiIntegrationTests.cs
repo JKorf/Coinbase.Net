@@ -38,9 +38,9 @@ namespace Coinbase.Net.UnitTests
         protected override SharedApiTestConfig GetConfig(ISharedRest client, CapabilityOptions options)
         {
             if (options.SupportedTradingModes.Contains(TradingMode.Spot))
-                return new SharedApiTestConfig(new SharedSymbol(TradingMode.Spot, "ETH", "USDT"), "ETH");
+                return new SharedApiTestConfig(new SharedSymbol(TradingMode.Spot, "ETH", "USDC"), "ETH");
             else
-                return new SharedApiTestConfig(new SharedSymbol(TradingMode.PerpetualLinear, "ETH", "USDT"), "ETH");
+                return new SharedApiTestConfig(new SharedSymbol(TradingMode.PerpetualLinear, "ETH", "USDC"), "ETH");
         }
     }
 

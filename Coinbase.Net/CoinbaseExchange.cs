@@ -148,6 +148,8 @@ namespace Coinbase.Net
                 .AddGuard(new RateLimitGuard(RateLimitGuard.PerHost, Array.Empty<IGuardFilter>(), 10, TimeSpan.FromSeconds(1), RateLimitWindowType.Sliding));
             CoinbaseRestPrivate = new RateLimitGate("Coinbase Private")
                 .AddGuard(new RateLimitGuard(RateLimitGuard.PerApiKey, Array.Empty<IGuardFilter>(), 30, TimeSpan.FromSeconds(1), RateLimitWindowType.Sliding));
+            GlobalDerivativesTickerAndBook = new RateLimitGate("Coinbase Global Derivatives Ticker and Order Book")
+                .AddGuard(new RateLimitGuard(RateLimitGuard.PerHost, Array.Empty<IGuardFilter>(), 1, TimeSpan.FromSeconds(1), RateLimitWindowType.Sliding));
             CoinbaseSocket = new RateLimitGate("Coinbase Socket")
                 .AddGuard(new RateLimitGuard(RateLimitGuard.PerHost, new LimitItemTypeFilter(RateLimitItemType.Connection), 750, TimeSpan.FromSeconds(1), RateLimitWindowType.Sliding))
                 .AddGuard(new RateLimitGuard(RateLimitGuard.PerHost, new LimitItemTypeFilter(RateLimitItemType.Request), 8, TimeSpan.FromSeconds(1), RateLimitWindowType.Sliding));
@@ -156,12 +158,15 @@ namespace Coinbase.Net
             CoinbaseRestPrivate.RateLimitTriggered += (x) => RateLimitTriggered?.Invoke(x);
             CoinbaseRestPrivate.RateLimitUpdated += (x) => RateLimitUpdated?.Invoke(x);
             CoinbaseSocket.RateLimitTriggered += (x) => RateLimitTriggered?.Invoke(x);
-            CoinbaseSocket.RateLimitUpdated += (x) => RateLimitUpdated?.Invoke(x);
+            CoinbaseSocket.RateLimitUpdated += (x) => RateLimitUpdated?.Invoke(x);			
+            GlobalDerivativesTickerAndBook.RateLimitTriggered += (x) => RateLimitTriggered?.Invoke(x);
+            GlobalDerivativesTickerAndBook.RateLimitUpdated += (x) => RateLimitUpdated?.Invoke(x);
         }
 
 
         internal IRateLimitGate CoinbaseRestPublic { get; private set; }
         internal IRateLimitGate CoinbaseRestPrivate { get; private set; }
+        internal IRateLimitGate GlobalDerivativesTickerAndBook { get; private set; }
         internal IRateLimitGate CoinbaseSocket { get; private set; }
 
     }

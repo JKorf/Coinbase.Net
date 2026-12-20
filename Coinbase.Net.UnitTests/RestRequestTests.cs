@@ -100,6 +100,7 @@ namespace Coinbase.Net.UnitTests
             await tester.ValidateAsync(client => client.AdvancedTradeApi.Trading.GetOrderAsync("123"), "GetOrder", nestedJsonProperty: "order");
             await tester.ValidateAsync(client => client.AdvancedTradeApi.Trading.GetOrdersAsync(), "GetOrders", nestedJsonProperty: "orders", ignoreProperties: new List<string> { "order_configuration" });
             await tester.ValidateAsync(client => client.AdvancedTradeApi.Trading.GetUserTradesAsync(), "GetUserTrades");
+            await tester.ValidateAsync(client => client.AdvancedTradeApi.Trading.GetUserTradesAsync(symbolTypes: [SymbolType.Futures]), "GetUserTrades");
             await tester.ValidateAsync(client => client.AdvancedTradeApi.Trading.ClosePositionAsync("ETH-USDT", 1), "ClosePosition", ignoreProperties: new List<string> { "order_configuration" });
             await tester.ValidateAsync(client => client.AdvancedTradeApi.Trading.GetFuturesPositionsAsync(), "GetFuturesPositions", nestedJsonProperty: "positions");
         }

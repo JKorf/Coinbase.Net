@@ -244,12 +244,14 @@ namespace Coinbase.Net.Clients.AdvancedTradeApi
             int? limit = null,
             string? cursor = null,
             TradeSortBy? sortBy = null,
+            IEnumerable<SymbolType>? symbolTypes = null,
             CancellationToken ct = default)
         {
             var parameters = new Parameters(CoinbaseExchange._parameterSerializationSettings);
             parameters.AddArray("order_ids", orderIds?.ToArray());
             parameters.AddArray("trade_ids", tradeIds?.ToArray());
             parameters.AddArray("product_ids", symbols?.ToArray());
+            parameters.AddArray("product_types", symbolTypes?.Select(EnumConverter.GetString).ToArray());
             parameters.Add("start_sequence_timestamp", startTime?.ToRfc3339String());
             parameters.Add("end_sequence_timestamp", endTime?.ToRfc3339String());
             parameters.Add("limit", limit);

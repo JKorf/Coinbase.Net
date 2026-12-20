@@ -70,6 +70,11 @@ namespace Coinbase.Net.Objects.Models
         [JsonPropertyName("commission")]
         public decimal Fee { get; set; }
         /// <summary>
+        /// ["<c>commission_detail_total</c>"] Fee breakdown reported for this fill
+        /// </summary>
+        [JsonPropertyName("commission_detail_total")]
+        public CoinbaseTradeFeeDetails? FeeDetails { get; set; }
+        /// <summary>
         /// ["<c>product_id</c>"] Symbol
         /// </summary>
         [JsonPropertyName("product_id")]
@@ -103,7 +108,7 @@ namespace Coinbase.Net.Objects.Models
         /// ["<c>side</c>"] Side of the order
         /// </summary>
         [JsonPropertyName("side")]
-        public OrderSide OrderSide { get; set; }
+        public OrderSide OrderSide { get; set; } = OrderSide.Unknown;
         /// <summary>
         /// ["<c>retail_portfolio_id</c>"] Retail portfolio id
         /// </summary>

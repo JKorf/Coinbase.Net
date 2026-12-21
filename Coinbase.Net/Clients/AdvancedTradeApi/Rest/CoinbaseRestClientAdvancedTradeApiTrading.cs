@@ -177,7 +177,8 @@ namespace Coinbase.Net.Clients.AdvancedTradeApi
         public async Task<HttpResult<CoinbaseOrder>> GetOrderAsync(string orderId, CancellationToken ct = default)
         {
             var parameters = new Parameters(CoinbaseExchange._parameterSerializationSettings);
-            var request = _definitions.GetOrCreate(HttpMethod.Get, _baseClient.BaseAddress, $"api/v3/brokerage/orders/historical/{orderId}", CoinbaseExchange.RateLimiter.CoinbaseRestPrivate, 1, true);
+            var request = _definitions.GetOrCreate(HttpMethod.Get, _baseClient.BaseAddress, $"api/v3/brokerage/orders/historical/{orderId}", 
+                CoinbaseExchange.RateLimiter.CoinbaseRestPrivate, 1, true, cacheDefinition: false);
             var result = await _baseClient.SendAsync<CoinbaseOrderWrapper>(request, parameters, ct).ConfigureAwait(false);
             if (!result.Success)
                 return HttpResult.Fail<CoinbaseOrder>(result);

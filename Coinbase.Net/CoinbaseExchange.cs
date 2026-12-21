@@ -100,7 +100,7 @@ namespace Coinbase.Net
                 return $"{baseAsset}-{quoteAsset}";
 
             if (tradingMode.IsPerpetual())
-                return $"{baseAsset}-PERP-INTX";
+                return $"{baseAsset}_{quoteAsset}-PERPETUAL";
 
             if (deliverTime == null)
                 throw new ArgumentException("DeliverDate required for delivery futures symbol");

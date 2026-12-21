@@ -231,6 +231,15 @@ Make a one time donation in a crypto currency of your choice. If you prefer to d
 Alternatively, sponsor me on Github using [Github Sponsors](https://github.com/sponsors/JKorf). 
 
 ## Release notes
+* Version 4.14.0 - 21 Dec 2026
+    * Updated CryptoExchange.Net to v13.10.0
+    * Added symbolTypes filter to GetUserTradesAsync
+    * Added fee breakdown to CoinbaseUserTrade
+    * Updated symbol mapping for perp symbols
+    * Updated some fields to nullable on CoinbaseSymbol to fix deserialization
+    * Removed PerpetualLinear from Supported trading modes for Shared AvancedTradeApi implementation
+    * Fixed GetOrderAsync request definition caching
+
 * Version 4.13.0 - 17 Dec 2026
     * Updated CryptoExchange.Net to v13.9.0
     * Updated Shared API implementations to Lazy to reduce overhead when not used

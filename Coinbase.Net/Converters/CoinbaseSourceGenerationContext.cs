@@ -244,6 +244,7 @@ namespace Coinbase.Net.Converters
     [JsonSerializable(typeof(CoinbaseTransactionDetails[]))]
     [JsonSerializable(typeof(CoinbaseUserTrades[]))]
     [JsonSerializable(typeof(CoinbaseUserTrade[]))]
+    [JsonSerializable(typeof(CoinbaseTradeFeeDetails[]))]
     [JsonSerializable(typeof(CoinbaseUserUpdate[]))]
     [JsonSerializable(typeof(CoinbasePositionsUpdates[]))]
     [JsonSerializable(typeof(CoinbaseWithdrawalWrapper[]))]

@@ -173,6 +173,7 @@ namespace Coinbase.Net.Interfaces.Clients.AdvancedTradeApi
         /// <param name="limit">["<c>limit</c>"] Max number of results</param>
         /// <param name="cursor">["<c>cursor</c>"] Page cursor</param>
         /// <param name="sortBy">["<c>sort_by</c>"] Sort type</param>
+        /// <param name="symbolTypes">["<c>product_types</c>"] Filter by symbol type</param>
         /// <param name="ct">Cancellation token</param>
         Task<HttpResult<CoinbaseUserTrades>> GetUserTradesAsync(
             IEnumerable<string>? orderIds = null,
@@ -183,6 +184,7 @@ namespace Coinbase.Net.Interfaces.Clients.AdvancedTradeApi
             int? limit = null,
             string? cursor = null,
             TradeSortBy? sortBy = null,
+            IEnumerable<SymbolType>? symbolTypes = null,
             CancellationToken ct = default);
 
         /// <summary>

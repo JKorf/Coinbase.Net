@@ -39,8 +39,10 @@ namespace Coinbase.Net.UnitTests
         {
             if (options.SupportedTradingModes.Contains(TradingMode.Spot))
                 return new SharedApiTestConfig(new SharedSymbol(TradingMode.Spot, "ETH", "USDC"), "ETH");
-            else
+            else if (options.SupportedTradingModes.Contains(TradingMode.PerpetualLinear))
                 return new SharedApiTestConfig(new SharedSymbol(TradingMode.PerpetualLinear, "ETH", "USDC"), "ETH");
+            else
+                return new SharedApiTestConfig(new SharedSymbol(TradingMode.DeliveryLinear, "BIT", "USDC", new DateTime(2026, 12, 24, 0, 0, 0, DateTimeKind.Utc)), "ETH");
         }
     }
 
@@ -77,8 +79,10 @@ namespace Coinbase.Net.UnitTests
         {
             if (options.SupportedTradingModes.Contains(TradingMode.Spot))
                 return new SharedApiTestConfig(new SharedSymbol(TradingMode.Spot, "ETH", "USDC"), "ETH");
-            else
+            else if (options.SupportedTradingModes.Contains(TradingMode.PerpetualLinear))
                 return new SharedApiTestConfig(new SharedSymbol(TradingMode.PerpetualLinear, "ETH", "USDC"), "ETH");
+            else
+                return new SharedApiTestConfig(new SharedSymbol(TradingMode.DeliveryLinear, "BIT", "USDC", new DateTime(2026, 12, 24, 0, 0, 0, DateTimeKind.Utc)), "ETH");
         }
     }
 }

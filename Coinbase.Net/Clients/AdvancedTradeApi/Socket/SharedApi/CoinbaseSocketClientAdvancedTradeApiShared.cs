@@ -29,7 +29,7 @@ namespace Coinbase.Net.Clients.AdvancedTradeApi
            : base(
                  SharedTransport.Socket,
                  api,
-                 [TradingMode.Spot, TradingMode.PerpetualLinear, TradingMode.DeliveryLinear],
+                 [TradingMode.Spot, TradingMode.DeliveryLinear],
                  () => api.Authenticated,
                  api.FormatSymbol)
         {

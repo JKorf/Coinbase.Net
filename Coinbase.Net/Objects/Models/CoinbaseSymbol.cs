@@ -57,12 +57,12 @@ namespace Coinbase.Net.Objects.Models
         /// ["<c>quote_min_size</c>"] Quote min quantity
         /// </summary>
         [JsonPropertyName("quote_min_size")]
-        public decimal QuoteMinQuantity { get; set; }
+        public decimal? QuoteMinQuantity { get; set; }
         /// <summary>
         /// ["<c>quote_max_size</c>"] Quote max quantity
         /// </summary>
         [JsonPropertyName("quote_max_size")]
-        public decimal QuoteMaxQuantity { get; set; }
+        public decimal? QuoteMaxQuantity { get; set; }
         /// <summary>
         /// ["<c>base_min_size</c>"] Min order quantity
         /// </summary>
@@ -72,7 +72,7 @@ namespace Coinbase.Net.Objects.Models
         /// ["<c>base_max_size</c>"] Max order quantity
         /// </summary>
         [JsonPropertyName("base_max_size")]
-        public decimal MaxOrderQuantity { get; set; }
+        public decimal? MaxOrderQuantity { get; set; }
         /// <summary>
         /// ["<c>base_name</c>"] Base asset name
         /// </summary>
